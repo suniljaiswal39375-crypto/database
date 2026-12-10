@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JARVIS — Voice Browser Assistant</title>
+  <link rel="stylesheet" href="jarvis.css">
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-core"></div>
+        <div>
+          <h1>J.A.R.V.I.S</h1>
+          <p class="tagline">Just A Rather Very Intelligent System</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="mode-pill" class="pill hidden">DEMO MODE</span>
+        <span id="clock" class="clock">--:--</span>
+        <button id="settings-btn" class="icon-btn" title="Settings" aria-label="Settings">&#9881;</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="stage">
+        <div id="orb" class="orb" data-state="idle" aria-hidden="true">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="core"></div>
+          <div class="eq"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <p id="status" class="status" aria-live="polite">Initialising JARVIS…</p>
+        <p class="hint">Say <strong>&ldquo;Hey Jarvis&rdquo;</strong> or press the microphone</p>
+      </section>
+
+      <section class="panel">
+        <div id="chat" class="chat"></div>
+
+        <div class="chips" id="chips">
+          <button class="chip" data-cmd="open youtube">open youtube</button>
+          <button class="chip" data-cmd="play interstellar theme on youtube">play a song</button>
+          <button class="chip" data-cmd="open incognito">open incognito</button>
+          <button class="chip" data-cmd="tell me about iron man">tell me about…</button>
+          <button class="chip" data-cmd="screenshot">screenshot</button>
+          <button class="chip" data-cmd="help">help</button>
+        </div>
+
+        <div class="controls">
+          <button id="mic-btn" class="mic-btn" title="Toggle listening" aria-label="Toggle listening">
+            <span class="mic-icon">&#127908;</span>
+          </button>
+          <input id="cmd-input" class="cmd-input" type="text"
+                 placeholder="Type a command… e.g. &ldquo;play afsos on spotify&rdquo;"
+                 autocomplete="off" spellcheck="false">
+          <button id="send-btn" class="send-btn">Send</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <aside id="settings" class="settings hidden" aria-label="Settings">
+    <div class="settings-head">
+      <h2>Settings</h2>
+      <button id="settings-close" class="icon-btn" aria-label="Close settings">&#10005;</button>
+    </div>
+
+    <label class="field">
+      <span>Voice</span>
+      <select id="voice-select"><option value="">System default</option></select>
+    </label>
+
+    <label class="field">
+      <span>Speech rate <em id="rate-val">0.95</em></span>
+      <input id="rate" type="range" min="0.6" max="1.4" step="0.05" value="0.95">
+    </label>
+
+    <label class="field">
+      <span>Pitch <em id="pitch-val">0.90</em></span>
+      <input id="pitch" type="range" min="0.5" max="1.5" step="0.05" value="0.9">
+    </label>
+
+    <label class="field row">
+      <input id="wake-toggle" type="checkbox" checked>
+      <span>Wake word (&ldquo;Hey Jarvis&rdquo;)</span>
+    </label>
+
+    <label class="field row">
+      <input id="always-toggle" type="checkbox" checked>
+      <span>Execute anything I say (no wake word needed)</span>
+    </label>
+
+    <p class="settings-note">
+      Tip: install the companion Chrome extension to let JARVIS actually control
+      your browser — open tabs &amp; incognito, play YouTube/Spotify, screenshots and more.
+    </p>
+  </aside>
+
+  <script src="demo.js"></script>
+  <script src="../nlu.js"></script>
+  <script src="jarvis.js"></script>
+</body>
+</html>

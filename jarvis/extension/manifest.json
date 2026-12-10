@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "JARVIS — Voice Browser Assistant",
+  "version": "1.0.0",
+  "description": "Your personal JARVIS. Voice-controlled browser automation: open websites & incognito, play music on YouTube/Spotify, manage tabs, screenshots and more.",
+  "permissions": [
+    "tabs",
+    "windows",
+    "bookmarks",
+    "downloads",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open JARVIS console (Alt+J)",
+    "default_icon": {
+      "128": "icons/icon128.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+J"
+      },
+      "description": "Open the JARVIS console"
+    }
+  },
+  "icons": {
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*", "*://music.youtube.com/*"],
+      "js": ["content/youtube.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://open.spotify.com/*"],
+      "js": ["content/spotify.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
