@@ -10,7 +10,7 @@ It is built as two parts that work together:
 
 | Part | What it is | What it does |
 |---|---|---|
-| 🗣️ **JARVIS interface** (`extension/ui/`) | A futuristic website-style HUD | Voice in (speech recognition), voice out (British male AI TTS), chat log, settings |
+| 🗣️ **JARVIS interface** (`extension/index.html`) | A futuristic website-style HUD | Voice in (speech recognition), voice out (British male AI TTS), chat log, settings |
 | 🦾 **Chrome extension** (`extension/`) | The "hands" | Executes commands: tabs, incognito, navigation, YouTube/Spotify playback, screenshots |
 
 Why both? A plain website is **sandboxed by the browser** and physically cannot open
@@ -67,10 +67,10 @@ JARVIS shows a small toast when that happens. After that it's smooth.
 
 ## 🌐 Website / demo mode
 
-The interface is a real web page. You can open `extension/ui/jarvis.html` directly in any
-browser (or host it as a website) — voice recognition, TTS and chat all work there.
-Browser-control commands run in **demo mode** (simulated with nice explanations) until the
-extension is installed.
+The interface is a real web page. Open `extension/index.html` in any browser (or host the
+`extension/` folder as a website — its root serves the JARVIS console directly) — voice
+recognition, TTS and chat all work there. Browser-control commands run in **demo mode**
+(simulated with nice explanations) until the extension is installed.
 
 ---
 
@@ -117,15 +117,14 @@ jarvis/
     ├── manifest.json
     ├── background.js        # command executor (tabs, incognito, screenshots…)
     ├── nlu.js               # speech/text → intent parser
+    ├── index.html           # the JARVIS console (also the website entry point)
+    ├── jarvis.css           # HUD theme
+    ├── jarvis.js            # voice I/O + routing
+    ├── demo.js              # website/demo-mode shim
     ├── icons/icon128.png
-    ├── content/
-    │   ├── youtube.js       # YouTube / YouTube Music playback driver
-    │   └── spotify.js       # Spotify web player driver
-    └── ui/
-        ├── jarvis.html      # the JARVIS console
-        ├── jarvis.css       # HUD theme
-        ├── jarvis.js        # voice I/O + routing
-        └── demo.js          # website/demo-mode shim
+    └── content/
+        ├── youtube.js       # YouTube / YouTube Music playback driver
+        └── spotify.js       # Spotify web player driver
 ```
 
 ---

@@ -3,8 +3,10 @@
  */
 'use strict';
 
-const UI_PAGE = 'ui/jarvis.html';
+const UI_PAGE = 'index.html';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const isUiTab = (t) => !!(t && t.url && t.url.startsWith(chrome.runtime.getURL(UI_PAGE)));
 
 /* ---------- lifecycle ---------- */
 
@@ -14,7 +16,7 @@ chrome.runtime.onInstalled.addListener(() => {
 
 chrome.action.onClicked.addListener(async () => {
   const tabs = await chrome.tabs.query({});
-  const existing = tabs.find((t) => t.url && t.url.includes(UI_PAGE));
+  const existing = tabs.find(isUiTab);
   if (existing) {
     await chrome.tabs.update(existing.id, { active: true });
     if (existing.windowId != null) await chrome.windows.update(existing.windowId, { focused: true });
@@ -176,7 +178,7 @@ async function mediaControl(command) {
 async function closeTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab) return 'No active tab, sir.';
-  if (tab.url && tab.url.includes(UI_PAGE)) {
+  if (isUiTab(tab)) {
     return 'That would close me, sir. I rather prefer to stay online.';
   }
   await chrome.tabs.remove(tab.id);
@@ -185,8 +187,8 @@ async function closeTab() {
 
 async function closeAllTabs() {
   const win = await chrome.windows.getCurrent({ populate: true });
-  const keep = win.tabs.filter((t) => t.url && t.url.includes(UI_PAGE));
-  const toClose = win.tabs.filter((t) => !(t.url && t.url.includes(UI_PAGE)));
+  const keep = win.tabs.filter(isUiTab);
+  const toClose = win.tabs.filter((t) => !isUiTab(t));
   if (toClose.length === 0) return 'Nothing to close, sir.';
   if (keep.length === 0) await chrome.tabs.create({ windowId: win.id, url: 'about:blank' });
   await chrome.tabs.remove(toClose.map((t) => t.id));
@@ -195,7 +197,7 @@ async function closeAllTabs() {
 
 async function closeWindow() {
   const win = await chrome.windows.getCurrent({ populate: true });
-  const hasUi = win.tabs.some((t) => t.url && t.url.includes(UI_PAGE));
+  const hasUi = win.tabs.some(isUiTab);
   if (hasUi) return 'I live in this window, sir. Try "close all tabs" instead.';
   await chrome.windows.remove(win.id);
   return 'Window closed, sir.';
